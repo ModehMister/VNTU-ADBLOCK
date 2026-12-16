@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Симулятор роботи AdBlock — AdBlockDocs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-shield" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#D92626"/>
+            <path d="M8.5 12H15.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">AdBlock<strong>Docs</strong></span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Відкрити меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html" class="nav-link">Головна</a>
+        <a href="architecture.html" class="nav-link">Архітектура</a>
+        <a href="simulator.html" class="nav-link active">Симулятор</a>
+        <a href="challenges.html" class="nav-link">Виклики та економіка</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="badge-red">Інтерактивна демонстрація</span>
+        <h1>Симулятор фільтрації AdBlock у реальному часі</h1>
+        <p>Вмикайте та вимикайте окремі модулі захисту, щоб побачити різницю між мережевим блокуванням, приховуванням DOM і скриптлетами.</p>
+      </div>
+    </section>
+
+    <section class="section" id="sim-app">
+      <div class="container">
+        <div class="sim-workspace">
+          <!-- Ліва панель: керування розширенням -->
+          <aside class="sim-panel card">
+            <div class="sim-popup-head">
+              <div class="sim-popup-brand">
+                <span class="status-dot" id="sim-status-dot"></span>
+                <strong id="sim-status-text">AdBlock Увімкнено</strong>
+              </div>
+              <label class="switch" title="Головний вимикач AdBlock">
+                <input type="checkbox" id="toggle-master" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="sim-counters">
+              <div class="counter-box">
+                <span class="counter-num" id="count-blocked">4</span>
+                <span class="counter-lbl">Заблоковано запитів</span>
+              </div>
+              <div class="counter-box">
+                <span class="counter-num" id="count-hidden">3</span>
+                <span class="counter-lbl">Приховано блоків</span>
+              </div>
+              <div class="counter-box">
+                <span class="counter-num" id="count-saved">410 КБ</span>
+                <span class="counter-lbl">Зекономлено трафіку</span>
+              </div>
+            </div>
+
+            <div class="sim-controls" id="sub-controls">
+              <div class="control-item">
+                <div>
+                  <strong>1. Мережевий фільтр</strong>
+                  <small>Обриває запити до рекламних серверів</small>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-network" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="control-item">
+                <div>
+                  <strong>2. Косметичний фільтр</strong>
+                  <small>Згортає порожні рекламні контейнери</small>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-cosmetic" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="control-item">
+                <div>
+                  <strong>3. Скриптлети (Anti-AdBlock)</strong>
+                  <small>Обходить заглушку «Вимкніть AdBlock»</small>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-scriptlets" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="sim-presets">
+              <span class="preset-label">Швидкі сценарії для захисту:</span>
+              <div class="preset-btns">
+                <button type="button" class="btn-chip" data-preset="off">Без AdBlock</button>
+                <button type="button" class="btn-chip" data-preset="network-only">Лише мережевий</button>
+                <button type="button" class="btn-chip" data-preset="no-scriptlets">Без скриптлетів</button>
+                <button type="button" class="btn-chip active" data-preset="full">Повний захист</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline btn-full" id="btn-reload-sim">
+              ↻ Перезавантажити сторінку
+            </button>
+          </aside>
+
+          <!-- Права частина: вікно тестового браузера + DevTools консоль -->
+          <div class="sim-stage">
+            <div class="browser-window">
+              <!-- Адресний рядок браузера -->
+              <div class="browser-bar">
+                <div class="browser-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="browser-url">https://tech-portal.ua/articles/web-architecture</div>
+                <div class="browser-badge" id="browser-shield-badge">Захищено</div>
+              </div>
+
+              <!-- Вміст тестової сторінки -->
+              <div class="mock-page" id="mock-page">
+                <!-- Верхній рекламний банер -->
+                <div class="ad-slot" id="ad-top">
+                  <div class="ad-creative">
+                    <span class="ad-tag">РЕКЛАМА • 728×90</span>
+                    <strong>Супер-знижки на хмарний хостинг! Натисніть зараз!</strong>
+                  </div>
+                  <div class="ad-placeholder">
+                    <code>ERR_BLOCKED_BY_CLIENT</code> — Запит до <code>ads.doubleclick.net</code> заблоковано, але контейнер <code>.ad-top</code> лишився у DOM.
+                  </div>
+                </div>
+
+                <!-- Заглушка Anti-AdBlock (з'являється, коли мережевий фільтр активний, а скриптлети вимкнені) -->
+                <div class="anti-adblock-wall hidden" id="anti-adblock-wall">
+                  <div class="wall-box">
+                    <span class="badge-red">Anti-AdBlock Detector</span>
+                    <h3>Виявлено блокувальник реклами!</h3>
+                    <p>
+                      Скрипт сайту помітив, що файл <code>ads.js</code> не завантажився. Увімкніть <strong>Скриптлети</strong> у панелі зліва, щоб підмінити перевірку <code>window.canRunAds</code>.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Основна сітка статті -->
+                <div class="mock-layout" id="mock-article-layout">
+                  <article class="mock-article">
+                    <h2>Чому сучасні вебсторінки важать мегабайти</h2>
+                    <p class="mock-meta">Опубліковано сьогодні • Категорія: Вебтехнології</p>
+                    <p>
+                      Під час відкриття звичайного новинного порталу браузер завантажує не лише текст статті, а й десятки сторонніх скриптів аналітики, рекламних аукціонів Real-Time Bidding та віджетів.
+                    </p>
+
+                    <!-- Вбудований рекламний блок у тексті -->
+                    <div class="ad-slot" id="ad-inline">
+                      <div class="ad-creative ad-creative-inline">
+                        <span class="ad-tag">ПАРТНЕРСЬКИЙ БЛОК</span>
+                        <strong>Виграйте новий смартфон за 1 клік!</strong>
+                      </div>
+                      <div class="ad-placeholder">
+                        <code>ERR_BLOCKED_BY_CLIENT</code> — Порожня рамка <code>#in-article-promo</code>. Увімкніть косметичний фільтр.
+                      </div>
+                    </div>
+
+                    <p>
+                      Саме тому мережева фільтрація прискорює рендеринг сторінки: браузер не витрачає ресурси на виконання важкого рекламного JavaScript-коду.
+                    </p>
+                  </article>
+
+                  <aside class="mock-sidebar">
+                    <div class="mock-widget">
+                      <h4>Популярне</h4>
+                      <ul>
+                        <li>Огляд архітектури HTTP/3</li>
+                        <li>Як працює DNS-кешування</li>
+                        <li>Безпека браузерних розширень</li>
+                      </ul>
+                    </div>
+
+                    <!-- Бічний рекламний банер -->
+                    <div class="ad-slot" id="ad-sidebar">
+                      <div class="ad-creative ad-creative-tall">
+                        <span class="ad-tag">БАНЕР • 300×250</span>
+                        <strong>Кредит під 0% за 5 хвилин!</strong>
+                      </div>
+                      <div class="ad-placeholder">
+                        <code>ERR_BLOCKED_BY_CLIENT</code> — Контейнер <code>.sidebar-ad</code>.
+                      </div>
+                    </div>
+                  </aside>
+                </div>
+
+                <!-- Спливаюче рекламне вікно -->
+                <div class="ad-popup hidden" id="ad-popup">
+                  <div class="ad-popup-inner">
+                    <span class="ad-tag">POP-UP РЕКЛАМА</span>
+                    <strong>Підпишіться на розсилку!</strong>
+                    <p>Агресивне спливаюче вікно, що перекриває контент сторінки.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Консоль мережевих запитів (DevTools) -->
+            <div class="devtools-console">
+              <div class="devtools-header">
+                <span>DevTools • Журнал фільтрації мережі та DOM</span>
+                <span class="devtools-hint" id="console-mode-label">Режим: Повний захист</span>
+              </div>
+              <div class="devtools-logs" id="devtools-logs"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Навчальний вебпроєкт із дисципліни <strong>«Вступ до фаху»</strong> • Тема: Архітектура блокувальників реклами</p>
+      <div class="footer-links">
+        <a href="index.html">Головна</a>
+        <a href="architecture.html">Архітектура</a>
+        <a href="simulator.html">Симулятор</a>
+        <a href="challenges.html">Виклики</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdBlock — Архітектура та принципи роботи | Вступ до фаху</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Шапка сайту та навігація -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-shield" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#D92626"/>
+            <path d="M8.5 12H15.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">AdBlock<strong>Docs</strong></span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Відкрити меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html" class="nav-link active">Головна</a>
+        <a href="architecture.html" class="nav-link">Архітектура</a>
+        <a href="simulator.html" class="nav-link">Симулятор</a>
+        <a href="challenges.html" class="nav-link">Виклики та економіка</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Головний екран (Hero) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge-red">Навчальний проєкт • Вступ до фаху</span>
+          <h1>Як працює блокувальник реклами під капотом браузера</h1>
+          <p class="hero-lead">
+            Блокувальник реклами — це мережевий та DOM-фільтр, який перехоплює HTTP-запити ще до завантаження рекламних скриптів, очищує верстку від порожніх контейнерів і захищає приватність користувача.
+          </p>
+          <div class="hero-actions">
+            <a href="simulator.html" class="btn btn-primary">Запустити симулятор AdBlock</a>
+            <a href="architecture.html" class="btn btn-outline">Вивчити архітектуру</a>
+          </div>
+        </div>
+
+        <!-- Схема перехоплення трафіку -->
+        <div class="hero-diagram card">
+          <div class="diagram-header">
+            <span class="dot-red"></span>
+            <span class="diagram-title">Схема фільтрації трафіку в браузері</span>
+          </div>
+          <div class="flow-steps">
+            <div class="flow-box">
+              <strong>1. Запит вебсторінки</strong>
+              <span>Браузер формує чергу запитів (HTML, JS, банери, трекери)</span>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-box flow-box-accent">
+              <strong>2. Рушій AdBlock (EasyList)</strong>
+              <span>Миттєва звірка URL із базою на 80 000+ правил фільтрації</span>
+            </div>
+            <div class="flow-split">
+              <div class="flow-branch branch-ok">
+                <strong>Контент сайту</strong>
+                <span>200 OK → Завантажується</span>
+              </div>
+              <div class="flow-branch branch-blocked">
+                <strong>Реклама / Трекер</strong>
+                <span>BLOCKED → Скасовано</span>
+              </div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-box">
+              <strong>3. Косметичний CSS-фільтр</strong>
+              <span>Приховування порожніх рамок у DOM-дереві сторінки</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ключові показники -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">~30%</div>
+            <div class="stat-label">інтернет-користувачів у світі використовують блокувальники реклами</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">80 000+</div>
+            <div class="stat-label">активних мережевих і косметичних правил у базовому списку EasyList</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">до 45%</div>
+            <div class="stat-label">економії мережевого трафіку та прискорення завантаження важких сторінок</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">&lt; 1 мс</div>
+            <div class="stat-label">час перевірки одного URL завдяки префіксним деревам та хеш-таблицям</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Три базові етапи роботи -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Три рівні захисту користувача</h2>
+          <p>Сучасні розширення (uBlock Origin, AdGuard, Adblock Plus) комбінують кілька механізмів одночасно.</p>
+        </div>
+
+        <div class="cards-3">
+          <article class="card">
+            <div class="card-num">01</div>
+            <h3>Мережева фільтрація</h3>
+            <p>
+              Розширення підписується на події мережевого стека браузера. Якщо URL-адреса запиту збігається з правилом рекламної мережі чи трекера, з'єднання обривається до відправлення пакетів у мережу.
+            </p>
+            <a href="architecture.html#network" class="text-link">Детальніше про мережевий рівень →</a>
+          </article>
+
+          <article class="card">
+            <div class="card-num">02</div>
+            <h3>Косметична фільтрація</h3>
+            <p>
+              Після блокування банера на сторінці залишається порожній блок. Блокувальник аналізує DOM-структуру та застосовує таблицю стилів зі значенням <code>display: none !important</code>.
+            </p>
+            <a href="architecture.html#cosmetic" class="text-link">Детальніше про роботу з DOM →</a>
+          </article>
+
+          <article class="card">
+            <div class="card-num">03</div>
+            <h3>Скриптлети та анти-обхід</h3>
+            <p>
+              Коли сайти намагаються заблокувати доступ через виявлення адблоку, розширення впроваджує мініскрипти (scriptlets), які підміняють перевірочні змінні в пам'яті браузера.
+            </p>
+            <a href="architecture.html#scriptlets" class="text-link">Детальніше про скриптлети →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Хронологія розвитку -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <h2>Коротка історія еволюції блокувальників</h2>
+          <p>Від простого приховування картинок у Firefox до високопродуктивних рушіїв на WebAssembly.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-year">2006</span>
+            <div class="timeline-body">
+              <h3>Adblock Plus та поява EasyList</h3>
+              <p>Володимир Палант переписав ранній плагін для Firefox і створив систему підписки на списки фільтрів. Рік Хейвен започаткував EasyList — стандартний словник рекламних правил.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2011</span>
+            <div class="timeline-body">
+              <h3>Програма «Допустима реклама» (Acceptable Ads)</h3>
+              <p>Компанія Eyeo ввела білий список для ненав'язливої реклами. Це викликало суперечки у спільноті та стало поштовхом до появи повністю незалежних альтернатив.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2014</span>
+            <div class="timeline-body">
+              <h3>Реліз uBlock Origin</h3>
+              <p>Реймонд Хілл представив відкритий рушій із мінімальним споживанням оперативної пам'яті, підтримкою динамічної фільтрації та повним блокуванням трекерів за замовчуванням.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2024–2026</span>
+            <div class="timeline-body">
+              <h3>Перехід на Manifest V3</h3>
+              <p>Google обмежив класичний API перехоплення запитів у Chrome, змусивши розробників переходити на декларативні правила (uBlock Origin Lite) та DNS-фільтрацію.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Навчальний вебпроєкт із дисципліни <strong>«Вступ до фаху»</strong> • Тема: Архітектура блокувальників реклами</p>
+      <div class="footer-links">
+        <a href="index.html">Головна</a>
+        <a href="architecture.html">Архітектура</a>
+        <a href="simulator.html">Симулятор</a>
+        <a href="challenges.html">Виклики</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

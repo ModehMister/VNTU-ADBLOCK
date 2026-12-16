@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Виклики та економіка вебу — AdBlockDocs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-shield" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#D92626"/>
+            <path d="M8.5 12H15.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">AdBlock<strong>Docs</strong></span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Відкрити меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html" class="nav-link">Головна</a>
+        <a href="architecture.html" class="nav-link">Архітектура</a>
+        <a href="simulator.html" class="nav-link">Симулятор</a>
+        <a href="challenges.html" class="nav-link active">Виклики та економіка</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="badge-red">Протистояння технологій</span>
+        <h1>Сучасні виклики та економіка відкритого вебу</h1>
+        <p>Як браузерні обмеження, вшивання реклами в потік та масове блокування змінюють інтернет.</p>
+      </div>
+    </section>
+
+    <!-- Таблиця Manifest V2 vs V3 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Manifest V2 проти Manifest V3 у Google Chrome</h2>
+          <p>Головна архітектурна зміна останніх років, яка обмежила можливості класичних блокувальників.</p>
+        </div>
+
+        <div class="table-wrap card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Критерій порівняння</th>
+                <th>Manifest V2 (класичний)</th>
+                <th>Manifest V3 (сучасний)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Мережевий API</strong></td>
+                <td><code>webRequestBlocking</code> — розширення самостійно аналізує та змінює кожен запит на льоту.</td>
+                <td><code>declarativeNetRequest</code> — розширення передає список правил браузеру, а фільтрацію виконує сам Chrome.</td>
+              </tr>
+              <tr>
+                <td><strong>Ліміт кількості правил</strong></td>
+                <td>Практично не обмежений (обмежується лише оперативною пам'яттю ПК).</td>
+                <td>Жорсткі ліміти на статичні та динамічні набори правил (зазвичай до 30 000–330 000 записів).</td>
+              </tr>
+              <tr>
+                <td><strong>Оновлення списків фільтрів</strong></td>
+                <td>Миттєве завантаження свіжих списків EasyList із серверів спільноти.</td>
+                <td>Зміна вбудованих правил вимагає повторної модерації всього розширення в Chrome Web Store.</td>
+              </tr>
+              <tr>
+                <td><strong>Представники</strong></td>
+                <td>Повний uBlock Origin (підтримується у Firefox та сумісних браузерах).</td>
+                <td>uBlock Origin Lite, Adblock Plus MV3.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Методи обходу та економіка -->
+    <section class="section section-muted">
+      <div class="container cards-2">
+        <article class="card">
+          <div class="arch-tag">Технічні контрзаходи</div>
+          <h3>Як платформи обходять блокувальники</h3>
+          <ul class="clean-list">
+            <li><strong>SSAI (Server-Side Ad Injection):</strong> YouTube та Twitch склеюють рекламний ролик з основним відеопотоком на сервері та передають їх з одного домену, через що мережевий фільтр не може відрізнити рекламу від відео.</li>
+            <li><strong>CNAME-клоакинг:</strong> трекери маскуються під службові піддомени самого сайту (наприклад, <code>metrics.site.ua</code>), обходячи фільтри сторонніх доменів.</li>
+            <li><strong>Обфускація верстки:</strong> автоматична генерація випадкових CSS-класів кожні кілька годин ламає статичні косметичні правила.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="arch-tag">Економіка вебу</div>
+          <h3>Парадокс безкоштовного інтернету</h3>
+          <p>
+            Масове використання адблоків виникло як захисна реакція на агресивні банери, спливаючі вікна та приховані трекери. Проте найбільше постраждали не технологічні гіганти, а незалежні ресурси:
+          </p>
+          <ul class="clean-list">
+            <li><strong>Нішеві сайти та форуми:</strong> на порталах для геймерів та IT-фахівців частка користувачів з адблоком сягає 40–60%, через що сервери не окупаються.</li>
+            <li><strong>Закриття незалежних мереж:</strong> у 2018 році закрилася рекламна біржа вебкоміксів <em>Project Wonderful</em>, а портал <em>Ars Technica</em> був змушений перейти на модель платних підписок.</li>
+            <li><strong>Перехід на Paywall:</strong> замість відкритого вебу сайти масово вводять платний доступ або переносять контент у закриті платформи.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Інтерактивний міні-тест -->
+    <section class="section" id="quiz-container">
+      <div class="container">
+        <div class="section-head">
+          <h2>Перевірте свої знання (Міні-тест)</h2>
+          <p>5 контрольних запитань за матеріалами сайту для самоперевірки перед захистом.</p>
+        </div>
+
+        <form class="card quiz-card" id="quiz-form">
+          <div class="quiz-item" data-correct="b">
+            <p class="quiz-q">1. На якому етапі мережевий фільтр AdBlock блокує рекламний банер?</p>
+            <label><input type="radio" name="q1" value="a"> Після повного завантаження та відображення картинки на екрані</label>
+            <label><input type="radio" name="q1" value="b"> До відправлення мережевого запиту за URL-адресою ресурсу</label>
+            <label><input type="radio" name="q1" value="c"> Лише після перезавантаження операційної системи</label>
+          </div>
+
+          <div class="quiz-item" data-correct="c">
+            <p class="quiz-q">2. Яке завдання виконує косметична фільтрація?</p>
+            <label><input type="radio" name="q2" value="a"> Змінює IP-адресу користувача</label>
+            <label><input type="radio" name="q2" value="b"> Блокує DNS-запити роутера</label>
+            <label><input type="radio" name="q2" value="c"> Приховує порожні рекламні контейнери в DOM за допомогою CSS</label>
+          </div>
+
+          <div class="quiz-item" data-correct="a">
+            <p class="quiz-q">3. Що означає префікс <code>@@</code> на початку правила в синтаксисі EasyList?</p>
+            <label><input type="radio" name="q3" value="a"> Правило-виняток (дозволити завантаження ресурсу)</label>
+            <label><input type="radio" name="q3" value="b"> Повне блокування всього домену</label>
+            <label><input type="radio" name="q3" value="c"> Заборону виконання CSS-стилів</label>
+          </div>
+
+          <div class="quiz-item" data-correct="b">
+            <p class="quiz-q">4. Чому DNS-блокування (наприклад, Pi-hole) не може вирізати рекламу на YouTube?</p>
+            <label><input type="radio" name="q4" value="a"> DNS працює занадто повільно для відео</label>
+            <label><input type="radio" name="q4" value="b"> Реклама та основне відео передаються з одного й того ж домену (SSAI)</label>
+            <label><input type="radio" name="q4" value="c"> YouTube не використовує протокол IP</label>
+          </div>
+
+          <div class="quiz-item" data-correct="c">
+            <p class="quiz-q">5. Який API прийшов на зміну <code>webRequestBlocking</code> у Chrome Manifest V3?</p>
+            <label><input type="radio" name="q5" value="a"> WebSocketFilter</label>
+            <label><input type="radio" name="q5" value="b"> ServiceWorkerProxy</label>
+            <label><input type="radio" name="q5" value="c"> declarativeNetRequest</label>
+          </div>
+
+          <div class="quiz-actions">
+            <button type="submit" class="btn btn-primary">Перевірити відповіді</button>
+            <button type="button" class="btn btn-outline" id="quiz-reset">Скинути</button>
+          </div>
+
+          <div class="quiz-result hidden" id="quiz-result"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Навчальний вебпроєкт із дисципліни <strong>«Вступ до фаху»</strong> • Тема: Архітектура блокувальників реклами</p>
+      <div class="footer-links">
+        <a href="index.html">Головна</a>
+        <a href="architecture.html">Архітектура</a>
+        <a href="simulator.html">Симулятор</a>
+        <a href="challenges.html">Виклики</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

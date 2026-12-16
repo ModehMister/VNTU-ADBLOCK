@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Архітектура фільтрації — AdBlockDocs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-shield" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#D92626"/>
+            <path d="M8.5 12H15.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">AdBlock<strong>Docs</strong></span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Відкрити меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html" class="nav-link">Головна</a>
+        <a href="architecture.html" class="nav-link active">Архітектура</a>
+        <a href="simulator.html" class="nav-link">Симулятор</a>
+        <a href="challenges.html" class="nav-link">Виклики та економіка</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="badge-red">Внутрішня будова</span>
+        <h1>Технічна архітектура блокувальника</h1>
+        <p>Як браузерне розширення обробляє десятки тисяч правил за частки мілісекунди та керує DOM-деревом.</p>
+      </div>
+    </section>
+
+    <!-- 4 рівні архітектури -->
+    <section class="section">
+      <div class="container stack-lg">
+        <article class="card arch-block" id="network">
+          <div class="arch-tag">Рівень 1 • Мережевий стек</div>
+          <h2>Мережева фільтрація (Network Filtering)</h2>
+          <p>
+            Під час відкриття вебсторінки браузер виконує десятки фонових запитів за скриптами, зображеннями та стилями. Розширення перехоплює кожен вихідний запит на етапі <code>onBeforeRequest</code> (або через правила <code>declarativeNetRequest</code>) і перевіряє його метадані: URL-адресу, домен ініціатора та тип ресурсу (<code>script</code>, <code>image</code>, <code>xmlhttprequest</code>).
+          </p>
+          <ul class="clean-list">
+            <li><strong>Нульове завантаження:</strong> заблокований файл навіть не починає передаватися по мережі, що економить трафік і процесорний час.</li>
+            <li><strong>Оптимізація пошуку:</strong> замість повільного перебору регулярних виразів рушій розбиває URL на токени (слова довжиною від 3 символів) і шукає збіги за хеш-таблицею за час $O(1)$.</li>
+          </ul>
+        </article>
+
+        <article class="card arch-block" id="cosmetic">
+          <div class="arch-tag">Рівень 2 • Рендеринг сторінки</div>
+          <h2>Косметична фільтрація (Cosmetic / DOM Filtering)</h2>
+          <p>
+            Блокування мережевих запитів залишає на сторінці порожні рамки або білі відступи, передбачені версткою сайту. Крім того, власну (first-party) рекламу сайту не можна заблокувати за доменом, інакше зникне сам сайт.
+          </p>
+          <ul class="clean-list">
+            <li><strong>Ін'єкція користувацьких стилів:</strong> контент-скрипт розширення впроваджує на сторінку таблицю CSS із селекторами рекламних блоків та правилом <code>display: none !important</code>.</li>
+            <li><strong>Процедурні фільтри:</strong> сучасні адблоки підтримують розширені селектори (наприклад, <code>:has-text(Реклама)</code>), які знаходять блок за текстом усередині, навіть якщо його CSS-класи випадково генеруються.</li>
+          </ul>
+        </article>
+
+        <article class="card arch-block" id="scriptlets">
+          <div class="arch-tag">Рівень 3 • Середовище виконання JS</div>
+          <h2>Скриптлети (Scriptlet Injection)</h2>
+          <p>
+            Багато порталів перевіряють наявність глобальних змінних рекламних мереж (наприклад, <code>window.canRunAds</code>) або вимірюють висоту тестового блоку <code>.adsbox</code>. Якщо блок прихований, сайт закриває статтю заглушкою.
+          </p>
+          <ul class="clean-list">
+            <li><strong>Імітація реклами:</strong> скриптлет виконується в контексті сторінки до запуску основних скриптів сайту і створює безпечні об'єкти-пустушки, обманюючи перевірку.</li>
+            <li><strong>Захист від pop-up:</strong> перехоплює виклики <code>window.open</code>, блокуючи відкриття рекламних вкладок при кліку в будь-яке місце екрана.</li>
+          </ul>
+        </article>
+
+        <article class="card arch-block" id="dns">
+          <div class="arch-tag">Рівень 4 • Поза браузером</div>
+          <h2>DNS-блокування (Pi-hole, AdGuard DNS)</h2>
+          <p>
+            Працює на рівні мережевих налаштувань операційної системи або роутера. Коли пристрій запитує IP-адресу рекламного домену, фільтруючий DNS-сервер повертає порожню адресу <code>0.0.0.0</code>.
+          </p>
+          <ul class="clean-list">
+            <li><strong>Перевага:</strong> захищає всі програми на пристрої, мобільні ігри та Smart TV без встановлення плагінів.</li>
+            <li><strong>Обмеження:</strong> DNS бачить лише ім'я домену, тому не може приховати порожні рамки на сторінці або вирізати рекламу, що йде з того ж домена, що й відео (наприклад, на YouTube).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Інтерактивний інспектор правил фільтрації -->
+    <section class="section section-muted" id="rule-explorer">
+      <div class="container">
+        <div class="section-head">
+          <h2>Інтерактивний інспектор правил EasyList</h2>
+          <p>Натисніть на будь-яке правило нижче, щоб побачити розбір його синтаксису та принцип дії.</p>
+        </div>
+
+        <div class="explorer-grid">
+          <div class="rule-list" id="rule-buttons">
+            <button class="rule-btn active" data-rule="network">
+              <span class="rule-type">Мережеве</span>
+              <code>||doubleclick.net^$third-party</code>
+            </button>
+            <button class="rule-btn" data-rule="cosmetic">
+              <span class="rule-type">Косметичне</span>
+              <code>news-site.ua##.promo-banner, #ad-sidebar</code>
+            </button>
+            <button class="rule-btn" data-rule="exception">
+              <span class="rule-type">Виняток</span>
+              <code>@@||news-site.ua/js/player.js$script</code>
+            </button>
+            <button class="rule-btn" data-rule="scriptlet">
+              <span class="rule-type">Скриптлет</span>
+              <code>news-site.ua##+js(set, canRunAds, true)</code>
+            </button>
+          </div>
+
+          <div class="card rule-detail" id="rule-detail-box">
+            <div class="rule-detail-header">
+              <span class="badge-red" id="detail-badge">Мережеве правило</span>
+              <code class="rule-code-large" id="detail-code">||doubleclick.net^$third-party</code>
+            </div>
+            <p id="detail-summary">
+              Блокує будь-які запити до рекламного домену <strong>doubleclick.net</strong> та всіх його піддоменів, якщо вони ініційовані стороннім сайтом.
+            </p>
+            <div class="token-table" id="detail-tokens">
+              <div class="token-row">
+                <code>||</code>
+                <span>Прив'язка до початку доменного імені (охоплює HTTP, HTTPS та всі піддомени).</span>
+              </div>
+              <div class="token-row">
+                <code>doubleclick.net</code>
+                <span>Цільовий домен рекламної мережі.</span>
+              </div>
+              <div class="token-row">
+                <code>^</code>
+                <span>Символ-роздільник (кінець домену: слеш <code>/</code>, порт <code>:</code> або знак питання <code>?</code>).</span>
+              </div>
+              <div class="token-row">
+                <code>$third-party</code>
+                <span>Модифікатор: спрацьовує лише тоді, коли запит іде зі стороннього сайту.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Навчальний вебпроєкт із дисципліни <strong>«Вступ до фаху»</strong> • Тема: Архітектура блокувальників реклами</p>
+      <div class="footer-links">
+        <a href="index.html">Головна</a>
+        <a href="architecture.html">Архітектура</a>
+        <a href="simulator.html">Симулятор</a>
+        <a href="challenges.html">Виклики</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
