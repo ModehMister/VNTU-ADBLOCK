@@ -48,38 +48,38 @@
           <aside class="sim-panel card">
             <div class="sim-popup-head">
               <div class="sim-popup-brand">
-                <span class="status-dot" id="sim-status-dot"></span>
-                <strong id="sim-status-text">AdBlock Увімкнено</strong>
+                <span class="status-dot off" id="sim-status-dot"></span>
+                <strong id="sim-status-text">AdBlock Вимкнено</strong>
               </div>
               <label class="switch" title="Головний вимикач AdBlock">
-                <input type="checkbox" id="toggle-master" checked>
+                <input type="checkbox" id="toggle-master">
                 <span class="slider"></span>
               </label>
             </div>
 
             <div class="sim-counters">
               <div class="counter-box">
-                <span class="counter-num" id="count-blocked">4</span>
+                <span class="counter-num" id="count-blocked">0</span>
                 <span class="counter-lbl">Заблоковано запитів</span>
               </div>
               <div class="counter-box">
-                <span class="counter-num" id="count-hidden">3</span>
+                <span class="counter-num" id="count-hidden">0</span>
                 <span class="counter-lbl">Приховано блоків</span>
               </div>
               <div class="counter-box">
-                <span class="counter-num" id="count-saved">410 КБ</span>
+                <span class="counter-num" id="count-saved">0 КБ</span>
                 <span class="counter-lbl">Зекономлено трафіку</span>
               </div>
             </div>
 
-            <div class="sim-controls" id="sub-controls">
+            <div class="sim-controls disabled" id="sub-controls">
               <div class="control-item">
                 <div>
                   <strong>1. Мережевий фільтр</strong>
                   <small>Обриває запити до рекламних серверів</small>
                 </div>
                 <label class="switch">
-                  <input type="checkbox" id="toggle-network" checked>
+                  <input type="checkbox" id="toggle-network">
                   <span class="slider"></span>
                 </label>
               </div>
@@ -90,7 +90,7 @@
                   <small>Згортає порожні рекламні контейнери</small>
                 </div>
                 <label class="switch">
-                  <input type="checkbox" id="toggle-cosmetic" checked>
+                  <input type="checkbox" id="toggle-cosmetic">
                   <span class="slider"></span>
                 </label>
               </div>
@@ -101,7 +101,7 @@
                   <small>Обходить заглушку «Вимкніть AdBlock»</small>
                 </div>
                 <label class="switch">
-                  <input type="checkbox" id="toggle-scriptlets" checked>
+                  <input type="checkbox" id="toggle-scriptlets">
                   <span class="slider"></span>
                 </label>
               </div>
@@ -110,10 +110,10 @@
             <div class="sim-presets">
               <span class="preset-label">Швидкі сценарії для захисту:</span>
               <div class="preset-btns">
-                <button type="button" class="btn-chip" data-preset="off">Без AdBlock</button>
+                <button type="button" class="btn-chip active" data-preset="off">Без AdBlock</button>
                 <button type="button" class="btn-chip" data-preset="network-only">Лише мережевий</button>
                 <button type="button" class="btn-chip" data-preset="no-scriptlets">Без скриптлетів</button>
-                <button type="button" class="btn-chip active" data-preset="full">Повний захист</button>
+                <button type="button" class="btn-chip" data-preset="full">Повний захист</button>
               </div>
             </div>
 
@@ -131,7 +131,7 @@
                   <span></span><span></span><span></span>
                 </div>
                 <div class="browser-url">https://tech-portal.ua/articles/web-architecture</div>
-                <div class="browser-badge" id="browser-shield-badge">Захищено</div>
+                <div class="browser-badge unprotected" id="browser-shield-badge">Без захисту</div>
               </div>
 
               <!-- Вміст тестової сторінки -->
@@ -207,7 +207,7 @@
                 </div>
 
                 <!-- Спливаюче рекламне вікно -->
-                <div class="ad-popup hidden" id="ad-popup">
+                <div class="ad-popup" id="ad-popup">
                   <div class="ad-popup-inner">
                     <span class="ad-tag">POP-UP РЕКЛАМА</span>
                     <strong>Підпишіться на розсилку!</strong>
@@ -221,7 +221,7 @@
             <div class="devtools-console">
               <div class="devtools-header">
                 <span>DevTools • Журнал фільтрації мережі та DOM</span>
-                <span class="devtools-hint" id="console-mode-label">Режим: Повний захист</span>
+                <span class="devtools-hint" id="console-mode-label">Режим: Захист вимкнено</span>
               </div>
               <div class="devtools-logs" id="devtools-logs"></div>
             </div>

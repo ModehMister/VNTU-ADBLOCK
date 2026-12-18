@@ -315,7 +315,8 @@ code {
   margin-bottom: 16px;
   border-bottom: 1px solid var(--border-light);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 20px;
+  transform: translateY(-5px)
 }
 
 .dot-red {
@@ -1258,3 +1259,23 @@ code {
     gap: 4px;
   }
 }
+
+/* Кнопка лінійного переходу до наступної сторінки */
+.section-next {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+}
+
+.btn-next {
+  padding: 14px 36px;
+  font-size: 1rem;
+  border-radius: 8px;
+}
+
+.btn-next:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(217, 38, 38, 0.25);
+}
+
+
